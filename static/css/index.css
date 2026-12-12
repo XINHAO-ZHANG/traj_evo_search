@@ -483,3 +483,12 @@ a.takeaway:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(17, 
 @media (max-width: 768px) {
   .series-nav ul { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; white-space: nowrap; gap: 1.1rem; }
 }
+.paper-card .link-note {
+  font-size: 0.78rem;
+  color: #a5651c;
+  background: var(--accent-soft);
+  border: 1px solid #f3cf9f;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  margin-bottom: 0.5rem;
+}
