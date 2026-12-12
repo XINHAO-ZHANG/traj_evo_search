@@ -24,7 +24,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-  <title>What Makes an LLM a Good Optimizer? A Trajectory Analysis of LLM-Guided Evolutionary Search </title>
+  <title>What Makes an LLM a Good Optimizer? &amp; Replaying Evolution's Tape</title>
   <!-- <link rel="icon" type="image/x-icon" href="static/images/favicon.ico"> --> 
      <!-- Here: you may change to a favicon! We are using an SVG for faster load times and max quality -->
   <link rel="icon" type="image/svg" href='static/images/logo_green.svg' />
@@ -176,90 +176,142 @@
 
 <body>
 
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">
-              <span class="title-main">What Makes an LLM a Good Optimizer?</span>
-              <span class="title-sub">A Trajectory Analysis of LLM-Guided Evolutionary Search</span>
-            </h1>
-            <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
-              <span class="author-block">
-                <a href="https://github.com/XINHAO-ZHANG" target="_blank">Xinhao Zhang</a>,</span>
-                <span class="author-block">
-                    <a href="https://scholar.google.com/citations?user=lnATWZIAAAAJ&hl=zh-CN" target="_blank">Xi Chen</a>,</span>
-                  <span class="author-block">
-                    <a href="https://lig-membres.imag.fr/portet/home.php" target="_blank">François Portet</a>,</span>
-                  </span>
-                    <span class="author-block">
-                    <a href="https://peyrardm.github.io" target="_blank">Maxime Peyrard</a>
-                    </span>
-                  </div>
+<!-- Series hero: one research line, two papers -->
+<section class="series-hero has-text-centered" id="overview">
+  <svg class="waves" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.4">
+      <path d="M0,250 C200,210 360,290 560,240 S920,150 1120,200 S1360,170 1440,150"/>
+      <path d="M0,270 C220,250 380,300 600,265 S940,190 1140,230 S1350,210 1440,190"/>
+      <path d="M0,230 C180,180 340,260 540,215 S900,120 1100,170 S1340,130 1440,110"/>
+      <path d="M0,290 C240,280 420,310 640,285 S960,230 1160,255 S1360,245 1440,230"/>
+      <path d="M0,210 C160,150 320,230 520,190 S880,90 1080,140 S1330,90 1440,70"/>
+      <path d="M0,300 C260,300 460,320 680,300 S980,260 1180,280 S1370,275 1440,265"/>
+    </g>
+    <path d="M0,282 C240,268 420,296 640,262 S960,210 1120,186 S1330,96 1440,60" fill="none" stroke="#f0a04b" stroke-width="3"/>
+    <circle cx="1432" cy="62" r="7" fill="#f0a04b"/>
+  </svg>
+  <div class="container">
+    <p class="series-kicker">Two papers on LLM-driven evolutionary systems</p>
+    <h1 class="series-title">From the Final Score to the <em>History</em> Behind It</h1>
+    <p class="series-tagline">
+      How do LLMs search when they drive an evolutionary loop, and how should we explain the paths
+      that evolving agentic systems actually take?
+    </p>
+  </div>
+</section>
 
-                  <div class="is-size-5 publication-authors">
-                    <span class="author-block">Univ. Grenoble Alpes, CNRS, Grenoble INP, LIG, 38000 Grenoble, France
-                      <br>Findings of ACL 2026</span>
-                    <!-- <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span> -->
-                  </div>
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- Arxiv PDF link -->
-                      <span class="link-block">
-                        <a href="http://arxiv.org/abs/2604.19440" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-
-                    <!-- Supplementary PDF link -->
-                    <!-- <span class="link-block">
-                      <a href="static/pdfs/supplementary_material.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span> -->
-
-                  <!-- Github link -->
-                  <span class="link-block">
-                    <a href="https://github.com/XINHAO-ZHANG/LLMEvo_Eval" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-                <!-- ArXiv abstract Link -->
-                <!-- <span class="link-block">
-                  <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span> -->
-                  <span class="link-block">
-                  <a href="https://huggingface.co/datasets/LivevreXH/evo_llm_trajectories" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fas fa-database"></i>
-                    </span>
-                    <span>Dataset</span>
-                </a>
-              </span>
-            </div>
+<section class="paper-cards">
+  <div class="container" style="max-width: 1120px;">
+    <div class="columns is-variable is-5">
+      <!-- Paper I card -->
+      <div class="column is-6">
+        <div class="paper-card">
+          <p class="paper-label">Paper I · Empirical study</p>
+          <h2>What Makes an LLM a Good Optimizer?
+            <span class="sub">A Trajectory Analysis of LLM-Guided Evolutionary Search</span></h2>
+          <p class="authors">
+            <a href="https://github.com/XINHAO-ZHANG" target="_blank">Xinhao Zhang</a>,
+            <a href="https://scholar.google.com/citations?user=lnATWZIAAAAJ&hl=zh-CN" target="_blank">Xi Chen</a>,
+            <a href="https://lig-membres.imag.fr/portet/home.php" target="_blank">François Portet</a>,
+            <a href="https://peyrardm.github.io" target="_blank">Maxime Peyrard</a>
+          </p>
+          <p class="venue">Univ. Grenoble Alpes, CNRS, Grenoble INP, LIG · Findings of ACL 2026</p>
+          <p class="tldr">15 LLMs, 8 tasks, 72K+ logged candidates. Good LLM optimizers are not just strong zero-shot
+            solvers: they are <strong>strong local refiners</strong> that keep their search localized in semantic space.</p>
+          <div class="buttons">
+            <a href="http://arxiv.org/abs/2604.19440" target="_blank" class="button is-small is-rounded is-dark">
+              <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a>
+            <a href="https://github.com/XINHAO-ZHANG/LLMEvo_Eval" target="_blank" class="button is-small is-rounded is-dark">
+              <span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a>
+            <a href="https://huggingface.co/datasets/LivevreXH/evo_llm_trajectories" target="_blank" class="button is-small is-rounded is-dark">
+              <span class="icon"><i class="fas fa-database"></i></span><span>Dataset</span></a>
+            <a href="static/pdfs/poster_v6.pdf" target="_blank" class="button is-small is-rounded is-dark">
+              <span class="icon"><i class="fas fa-image"></i></span><span>Poster</span></a>
           </div>
+          <a href="#paper1" class="jump">Read the summary <i class="fas fa-arrow-down" style="font-size: 0.8em;"></i></a>
         </div>
+      </div>
+      <!-- Paper II card -->
+      <div class="column is-6">
+        <div class="paper-card is-position">
+          <p class="paper-label">Paper II · Position paper</p>
+          <h2>Replaying Evolution's Tape
+            <span class="sub">On the Explanatory Role of History in Evolving Agentic Systems</span></h2>
+          <p class="authors">
+            <a href="https://github.com/XINHAO-ZHANG" target="_blank">Xinhao Zhang</a>,
+            Kristina Gligorić,
+            <a href="https://lig-membres.imag.fr/portet/home.php" target="_blank">François Portet</a>,
+            <a href="https://peyrardm.github.io" target="_blank">Maxime Peyrard</a>
+          </p>
+          <p class="venue">Univ. Grenoble Alpes, CNRS, Grenoble INP, LIG · Johns Hopkins University</p>
+          <p class="tldr">Evolving agents are shaped by the particular history they went through. We argue that this
+            <strong>history is itself worth explaining</strong>, and lay out how to study it experimentally.</p>
+          <div class="buttons">
+            <!-- TODO: replace with the arXiv link once available -->
+            <span class="button is-small is-rounded is-dark is-soon">
+              <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (soon)</span></span>
+            <a href="static/pdfs/poster_position.pdf" target="_blank" class="button is-small is-rounded is-dark">
+              <span class="icon"><i class="fas fa-image"></i></span><span>Poster</span></a>
+          </div>
+          <a href="#paper2" class="jump">Read the summary <i class="fas fa-arrow-down" style="font-size: 0.8em;"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky section nav -->
+<nav class="series-nav" aria-label="Page sections">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#paper1">Paper I · Optimizer</a></li>
+    <li><a href="#trajectory-explorer">Explorer</a></li>
+    <li><a href="#bridge">From I to II</a></li>
+    <li><a href="#paper2">Paper II · History</a></li>
+    <li><a href="#poster">Posters</a></li>
+    <li><a href="#citation">Citation</a></li>
+  </ul>
+</nav>
+
+<!-- ===================== PAPER I ===================== -->
+<div class="paper-body">
+<section class="part-header" id="paper1">
+  <span class="part-label">Paper I · Empirical study</span>
+  <h2>What Makes an LLM a Good Optimizer?</h2>
+  <p class="part-sub">Under an identical, controlled evolutionary loop, different LLMs produce very different
+    trajectories and outcomes. What characterizes a good LLM-based optimizer?</p>
+</section>
+
+<section class="takeaways">
+  <div class="container" style="max-width: 1120px;">
+    <div class="columns is-multiline">
+      <div class="column is-3-desktop is-6-tablet">
+        <a class="takeaway" href="#p1-zeroshot">
+          <span class="num">FINDING 1</span>
+          <h3>Capability helps, but only partly</h3>
+          <p>Zero-shot skill correlates with final performance, yet models with similar starting ability diverge after optimization.</p>
+        </a>
+      </div>
+      <div class="column is-3-desktop is-6-tablet">
+        <a class="takeaway" href="#p1-novelty">
+          <span class="num">FINDING 2</span>
+          <h3>Novelty alone is not enough</h3>
+          <p>Aggregate novelty mixes productive variation with useless semantic drift.</p>
+        </a>
+      </div>
+      <div class="column is-3-desktop is-6-tablet">
+        <a class="takeaway" href="#p1-refinement">
+          <span class="num">FINDING 3</span>
+          <h3>Local refinement is the key behavior</h3>
+          <p>Frequent small improvements over the prompted parent best predict success; weakening them hurts optimization.</p>
+        </a>
+      </div>
+      <div class="column is-3-desktop is-6-tablet">
+        <a class="takeaway" href="#p1-geometry">
+          <span class="num">FINDING 4</span>
+          <h3>Novelty pays off when search is localized</h3>
+          <p>Stronger optimizers concentrate their search in semantic space; weaker ones stay diffuse.</p>
+        </a>
       </div>
     </div>
   </div>
@@ -289,7 +341,8 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
+        <details class="abstract-details">
+        <summary>Read the full abstract</summary>
         <div class="content has-text-justified">
           <p>Recent work has demonstrated the promise of orchestrating large language models (LLMs) within evolutionary and agentic optimization systems. However, the mechanisms driving these optimization gains remain poorly understood. In this work, we present a large-scale study of LLM-guided evolutionary optimization, collecting optimization trajectories for 15 LLMs across 8 optimization problems. While base problem-solving ability, measured via zero-shot performance, correlates with final optimization outcomes, it explains only part of the variance: models with similar zero-shot capability often induce dramatically different search trajectories and final performance. To explain this gap, we analyze breakthrough dynamics and the geometry of optimization trajectories in the semantic space of candidate solutions. We find that effective LLM optimizers behave as strong local refiners, progressively localizing their search while producing frequent, incremental improvements across generations. In contrast, weaker optimizers exhibit large semantic drift, with occasional large breakthroughs followed by prolonged stagnation, reminiscent of behavior observed in classical metaheuristics. Notably, various measures of solution novelty do not predict final performance; novelty is beneficial only when the search remains sufficiently localized around high-performing regions of the solution space. Our results highlight the importance of trajectory-level evaluation for understanding and improving LLM-based agentic optimization systems, and provide actionable insights for future work on <i>learning to search</i>.
           </p>
@@ -300,6 +353,7 @@
             </a>
           </p>
         </div>
+        </details>
       </div>
     </div>
   </div>
@@ -354,7 +408,7 @@ For clarification, the Initial Generation here denotes the first generation evol
 <!-- End results -->
 
 <!-- Zero-shot analysis -->
-<section class="hero is-small">
+<section class="hero is-small" id="p1-zeroshot">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
@@ -401,7 +455,7 @@ For clarification, the Initial Generation here denotes the first generation evol
 <!-- End two perspectives -->
 
 <!-- Novelty analysis -->
-<section class="hero is-small">
+<section class="hero is-small" id="p1-novelty">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
@@ -427,7 +481,7 @@ For clarification, the Initial Generation here denotes the first generation evol
 <!-- End novelty analysis -->
 
 <!-- Breakthrough rate analysis -->
-<section class="hero is-small">
+<section class="hero is-small" id="p1-refinement">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
@@ -452,7 +506,7 @@ For clarification, the Initial Generation here denotes the first generation evol
 <!-- End breakthrough rate analysis -->
 
 <!-- Video demonstration -->
-<section class="hero is-small is-light">
+<section class="hero is-small is-light" id="p1-geometry">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
@@ -826,6 +880,162 @@ For clarification, the Initial Generation here denotes the first generation evol
 </script>
 <!-- End Interactive Trajectory Explorer -->
 
+</div>
+<!-- ===================== END PAPER I ===================== -->
+
+<!-- Bridge: from Paper I to Paper II -->
+<section class="bridge" id="bridge">
+  <div class="container" style="max-width: 1050px;">
+    <div class="part-header" style="padding-top: 0;">
+      <h2>From Observing to Explaining</h2>
+      <p class="part-sub">What Paper I could not answer is where Paper II begins.</p>
+    </div>
+    <div class="columns is-vcentered">
+      <div class="column is-5">
+        <div class="bridge-col">
+          <h3>Limits of the empirical analysis</h3>
+          <ul>
+            <li><strong>Observational:</strong> we only observe and characterize runs.</li>
+            <li><strong>Explains only performance:</strong>
+              <ul>
+                <li>the trajectory is treated as a by-product of the final result;</li>
+                <li>the evidence is mostly correlational.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="column is-2 bridge-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="column is-5">
+        <div class="bridge-col is-new">
+          <h3>New position: what else to explain?</h3>
+          <ul>
+            <li>The trajectory is a <strong>historical, developmental process</strong>, to be explained and studied experimentally.</li>
+            <li>Explain the <strong>emergence</strong> of the artifacts behind a score.</li>
+            <li>Explain what that emergence <strong>depends</strong> on.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAPER II ===================== -->
+<div class="paper-body">
+<section class="part-header is-position" id="paper2">
+  <span class="part-label">Paper II · Position paper</span>
+  <h2>Replaying Evolution's Tape</h2>
+  <p class="part-sub">On the Explanatory Role of History in Evolving Agentic Systems</p>
+</section>
+
+<section class="qblock" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <p class="hook">If history unfolded again, would it take the <em>same path</em> and reach the <em>same result</em>?</p>
+    <div class="content">
+      <p><strong>In this paper, we:</strong></p>
+      <ul class="contrib-list">
+        <li>distinguish two explanatory targets (utility vs. history) and two levels of explanation (token vs. type);</li>
+        <li>argue why the histories of evolving agents are worth explaining;</li>
+        <li>clarify the evidence standards for historical explanation;</li>
+        <li>propose three research questions and experimental principles that make it applicable.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="qblock" id="p2-why">
+  <div class="container is-max-desktop">
+    <h3 class="qblock-title"><span class="big">WHY</span> should we explain histories?</h3>
+    <div class="content">
+      <ul>
+        <li>Evolving agentic systems <strong>accumulate experience and modify themselves</strong>: memories, skills, prompts, tools, workflows, even their own code.</li>
+        <li>These changes persist, so the system is shaped by its initial design <strong>and</strong> by the particular history it went through.</li>
+        <li>Science explains phenomena, not only measures them: <strong>evolution itself is a phenomenon worth explaining</strong>, whether or not the agent performs well.</li>
+      </ul>
+    </div>
+
+    <div class="pill-heading">Property 1 · Stochasticity → divergent histories</div>
+    <div class="columns prop-row">
+      <div class="column is-7">
+        <img src="static/images/position/stochasticity_runs.png" alt="Three 100-iteration EvoX runs from the same setup, with edit types along each run" loading="lazy">
+      </div>
+      <div class="column is-5 content">
+        <ul>
+          <li>Sampling, noisy feedback and selection let the same start produce different runs.</li>
+          <li><strong>Evidence:</strong> three 100-iteration EvoX runs, same setup; final best 1.0015 vs. 1.0039.</li>
+          <li>Structural edits: <strong>79%</strong> of run #1 vs. <strong>18%</strong> of run #3, where <strong>78%</strong> are local refinements.</li>
+          <li><em>Same outcome, different paths.</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pill-heading">Property 2 · Path dependence → future reachability</div>
+    <div class="columns prop-row">
+      <div class="column is-5 content">
+        <ul>
+          <li>What is retained reshapes which states can be reached next.</li>
+          <li><strong>Evidence:</strong> two same-score checkpoints of run #3 (t = 43, 67), each continued 20 times.</li>
+          <li>The earlier one spreads wider (s.d. ratio <strong>2.20</strong>, [1.18, 3.76]); the later one beats <i>U</i> more often (<strong>16/20</strong> vs. <strong>11/20</strong>).</li>
+          <li><em>Same score, different futures.</em></li>
+        </ul>
+      </div>
+      <div class="column is-7">
+        <img src="static/images/position/path_dependence_forks.png" alt="Forked replays from two same-score checkpoints of run 3" loading="lazy">
+      </div>
+    </div>
+
+    <div class="pill-heading">Property 3 · Historical contingency → alternative paths</div>
+    <div class="content">
+      <ul>
+        <li>An outcome may causally depend on past events that <strong>could have unfolded differently</strong>.</li>
+        <li>Many paths may converge on the same result (<em>equifinality</em>), or a neutral-looking early step may <em>potentiate</em> a later innovation. How contingent agents are is to be <strong>measured, not assumed</strong>.</li>
+      </ul>
+    </div>
+    <div class="callout">With these properties, one realized run cannot tell us what is typical, necessary or replaceable → we need to go <em>beyond observing realized histories</em>.</div>
+  </div>
+</section>
+
+<!-- WHAT -->
+<section class="qblock" id="p2-what">
+  <div class="container is-max-desktop">
+    <h3 class="qblock-title"><span class="big">WHAT</span> is a historical explanation?</h3>
+    <div class="content">
+      <ul>
+        <li><strong>Utility-centered:</strong> why does a system perform well or badly? History is <em>evidence</em>.</li>
+        <li><strong>History-centered:</strong> how did the state come to be, and how does it shape what follows? History is the <em>explanandum</em>, like feathers, which predate flight.</li>
+        <li>Two levels: <strong>token</strong> (one realized run τ*) and <strong>type</strong> (the distribution <i>P</i>(τ | <i>D</i>, <i>s</i><sub>0</sub>)).</li>
+      </ul>
+    </div>
+    <div class="has-text-centered">
+      <img src="static/images/position/utility_vs_history.png" alt="Utility-centered vs. history-centered explanation at token and type level" style="max-width: 100%; height: auto;" loading="lazy">
+    </div>
+    <div class="callout">Explaining why a state performs well does not explain how it came to be → we need to go <em>beyond explaining utility</em>.</div>
+
+    <div class="pill-heading">Three historical questions</div>
+    <div class="columns">
+      <div class="column"><div class="hq-card"><h4>Formation</h4><p>How did this artifact come to be?</p></div></div>
+      <div class="column"><div class="hq-card"><h4>Recurrence</h4><p>Would it emerge again from the same start?</p></div></div>
+      <div class="column"><div class="hq-card"><h4>Dependence</h4><p>Which earlier events did its emergence rely on?</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="qblock" id="p2-how" style="padding-bottom: 4rem;">
+  <div class="container is-max-desktop">
+    <h3 class="qblock-title"><span class="big">HOW</span> to investigate histories?</h3>
+    <div class="how-step"><span class="n">1</span>
+      <p><strong>History replicates as the explanatory unit.</strong> Independent replicates from <i>s</i><sub>0</sub> for type-level claims; forked replicates from a restored prefix τ*<sub>0:k</sub> for token-level claims.</p></div>
+    <div class="how-step"><span class="n">2</span>
+      <p><strong>Making histories traceable and recoverable.</strong> <em>Checkpoint completeness</em>: trace every update to its inputs; restore and resume any past state.</p></div>
+    <div class="how-step"><span class="n">3</span>
+      <p><strong>Making histories manipulable.</strong> Precise, minimal interventions on a preserved state vs. unperturbed replays, like activation patching, but along the temporal axis of evolution.</p></div>
+  </div>
+</section>
+</div>
+<!-- ===================== END PAPER II ===================== -->
+
 <!-- Image carousel -->
 <!-- 
 <section class="hero is-small">
@@ -985,84 +1195,37 @@ def foo(a):
 
 
 
-<!-- Paper poster -->
-<section class="hero is-small is-light" id="poster">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3 has-text-centered">Poster</h2>
-      <div class="columns is-centered">
-        <div class="column is-10">
-          <!-- Compact preview with fixed height -->
-          <div class="box" style="padding: 0; overflow: hidden; margin-bottom: 1rem; position: relative;">
-            <div style="height: 500px; width: 100%; overflow: hidden;">
-              <iframe 
-                src="static/pdfs/poster_v6.pdf" 
-                width="100%" 
-                height="600px" 
-                style="border: none; display: block; transform: scale(0.96); transform-origin: top center;"
-                title="Research Poster A0 Preview">
-              </iframe>
-            </div>
-            <!-- Overlay hint -->
-            <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.95)); pointer-events: none;"></div>
-          </div>
-          
-          <!-- Action buttons -->
-          <div class="has-text-centered" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-            <a href="static/pdfs/poster_v6.pdf" class="button is-link is-outlined" download>
-              <span class="icon"><i class="fas fa-download"></i></span>
-              <span>Download PDF</span>
-            </a>
-            <a href="static/pdfs/poster_v6.pdf" target="_blank" class="button is-info is-outlined">
-              <span class="icon"><i class="fas fa-external-link-alt"></i></span>
-              <span>Open in New Tab</span>
-            </a>
-          </div>
+<!-- Posters -->
+<section class="section hero is-light" id="poster">
+  <div class="container" style="max-width: 1050px;">
+    <h2 class="title is-3 has-text-centered">Posters</h2>
+    <div class="columns is-variable is-6">
+      <div class="column is-6">
+        <p class="poster-caption">Paper I · What Makes an LLM a Good Optimizer?</p>
+        <a class="poster-thumb" href="static/pdfs/poster_v6.pdf" target="_blank">
+          <img src="static/images/poster_empirical_thumb.jpg" alt="Poster of Paper I" loading="lazy"></a>
+        <div class="buttons is-centered">
+          <a href="static/pdfs/poster_v6.pdf" class="button is-link is-outlined" download>
+            <span class="icon"><i class="fas fa-download"></i></span><span>Download PDF</span></a>
+          <a href="static/pdfs/poster_v6.pdf" target="_blank" class="button is-info is-outlined">
+            <span class="icon"><i class="fas fa-external-link-alt"></i></span><span>Open</span></a>
+        </div>
+      </div>
+      <div class="column is-6">
+        <p class="poster-caption">Paper II · Replaying Evolution's Tape</p>
+        <a class="poster-thumb" href="static/pdfs/poster_position.pdf" target="_blank">
+          <img src="static/images/poster_position_thumb.jpg" alt="Poster of Paper II" loading="lazy"></a>
+        <div class="buttons is-centered">
+          <a href="static/pdfs/poster_position.pdf" class="button is-link is-outlined" download>
+            <span class="icon"><i class="fas fa-download"></i></span><span>Download PDF</span></a>
+          <a href="static/pdfs/poster_position.pdf" target="_blank" class="button is-info is-outlined">
+            <span class="icon"><i class="fas fa-external-link-alt"></i></span><span>Open</span></a>
         </div>
       </div>
     </div>
   </div>
 </section>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const openBtn = document.getElementById('openPosterModal');
-  const closeBtn = document.getElementById('closePosterModal');
-  const modal = document.getElementById('posterModal');
-  const modalBg = document.getElementById('posterModalBg');
-
-  openBtn.addEventListener('click', () => {
-    modal.classList.add('is-active');
-    document.body.style.overflow = 'hidden';
-  });
-
-  closeBtn.addEventListener('click', () => {
-    modal.classList.remove('is-active');
-    document.body.style.overflow = 'auto';
-  });
-
-  modalBg.addEventListener('click', () => {
-    modal.classList.remove('is-active');
-    document.body.style.overflow = 'auto';
-  });
-
-  // Close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-active')) {
-      modal.classList.remove('is-active');
-      document.body.style.overflow = 'auto';
-    }
-  });
-});
-</script>
-
-<style>
-  #posterModal {
-    z-index: 1000;
-  }
-</style>
-
-<!--End paper poster -->
+<!--End posters -->
 
 
 <!-- BibTeX citation -->
@@ -1072,7 +1235,8 @@ document.addEventListener('DOMContentLoaded', function() {
     <p class="has-text-centered" style="margin-bottom: 1.5rem;">
       If you find our work useful, please consider citing:
     </p>
-    <div class="code-container">
+    <p><strong>Paper I</strong> · What Makes an LLM a Good Optimizer?</p>
+    <div class="code-container" style="margin-bottom: 2rem;">
       <pre><code class="code-content language-text" id="bibtex-code">@misc{zhang2026makesllmgoodoptimizer,
       title={What Makes an LLM a Good Optimizer? A Trajectory Analysis of LLM-Guided Evolutionary Search}, 
       author={Xinhao Zhang and Xi Chen and François Portet and Maxime Peyrard},
@@ -1082,7 +1246,20 @@ document.addEventListener('DOMContentLoaded', function() {
       primaryClass={cs.CL},
       url={https://arxiv.org/abs/2604.19440}, 
 }</code></pre>
-      <button class="copy-button" onclick="copyBibtex()" aria-label="Copy to clipboard">
+      <button class="copy-button" onclick="copyBibtex('bibtex-code', this)" aria-label="Copy to clipboard">
+        <span class="icon"><i class="fas fa-copy"></i></span>
+        <span>Copy</span>
+      </button>
+    </div>
+    <p><strong>Paper II</strong> · Replaying Evolution's Tape</p>
+    <div class="code-container">
+      <!-- TODO: replace with the arXiv BibTeX once available -->
+      <pre><code class="code-content language-text" id="bibtex-code-2">@misc{zhang2026replayingevolutionstape,
+      title={Replaying Evolution's Tape: On the Explanatory Role of History in Evolving Agentic Systems},
+      author={Xinhao Zhang and Kristina Gligorić and François Portet and Maxime Peyrard},
+      year={2026},
+}</code></pre>
+      <button class="copy-button" onclick="copyBibtex('bibtex-code-2', this)" aria-label="Copy to clipboard">
         <span class="icon"><i class="fas fa-copy"></i></span>
         <span>Copy</span>
       </button>
@@ -1090,10 +1267,9 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
 </section>
 <script>
-function copyBibtex() {
-    const code = document.getElementById('bibtex-code').textContent;
+function copyBibtex(id, btn) {
+    const code = document.getElementById(id).textContent;
     navigator.clipboard.writeText(code).then(() => {
-        const btn = document.querySelector('.copy-button');
         const originalHTML = btn.innerHTML;
         btn.innerHTML = '<span class="icon"><i class="fas fa-check"></i></span><span>Copied!</span>';
         btn.classList.add('is-success');
@@ -1103,6 +1279,19 @@ function copyBibtex() {
         }, 2000);
     });
 }
+
+// Highlight the nav link of the section in view
+document.addEventListener('DOMContentLoaded', function () {
+  const links = document.querySelectorAll('.series-nav a');
+  const targets = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
+  const onScroll = () => {
+    let current = 0;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < 120) current = i; });
+    links.forEach((a, i) => a.classList.toggle('is-active', i === current));
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+});
 </script>
 <!--End BibTeX citation -->
 
