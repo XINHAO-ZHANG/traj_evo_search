@@ -296,7 +296,6 @@ body {
 .paper-card .tldr { font-size: 0.97rem; color: var(--ink); margin-bottom: 1.1rem; flex-grow: 1; }
 .paper-card .tldr strong { color: var(--navy); }
 .paper-card .buttons { margin-bottom: 0.5rem; }
-.paper-card .button.is-soon { opacity: 0.55; cursor: default; pointer-events: none; }
 .paper-card .jump {
   font-weight: 600;
   font-size: 0.95rem;
